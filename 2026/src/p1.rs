@@ -14,9 +14,9 @@ pub fn p1(choice: Which, part: Part) {
     }
 }
 
-pub fn part1(data: &str) {
+fn part1(data: &str) {
     let mut map: HashMap<i32, i32> = HashMap::new();
-
+    // count occurrences for each value
     data
         .lines()
         .map(|line| line.parse::<i32>().unwrap())
@@ -27,7 +27,8 @@ pub fn part1(data: &str) {
             };
             map.insert(id, curr_val + 1);
         });
-
+    
+    // sort the ids found in descending order based on count
     let mut sort_list = map.iter().collect::<Vec<(&i32, &i32)>>();
     sort_list.sort_by(|(_, v1), (_, v2)| {
         // descending order sort
@@ -39,11 +40,14 @@ pub fn part1(data: &str) {
             std::cmp::Ordering::Equal
         }
     });
+    
+    // product of first 3 values
     let ans1 = sort_list.iter().take(3).map(|(k, _)| **k).product::<i32>();
     println!("{}", ans1);
 }
 
-pub fn part2(data: &str) {
+fn part2(data: &str) {
+    // same as above, reverse sort order to get fewest occurences
     let mut map: HashMap<i32, i32> = HashMap::new();
 
     data
