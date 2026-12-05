@@ -1,5 +1,5 @@
 use advent_of_code_2026::{read_file, Part, Which};
-use std::collections::{HashMap, HashSet, VecDeque};
+use std::collections::{HashMap, HashSet};
 
 pub fn p4(choice: Which, part: Part) {
     let file_data: String = read_file(4, choice, None);
@@ -137,7 +137,7 @@ fn part2(data: &str) {
 
     let barcode = data
         .chars()
-        .filter(|c| *c != '\n' && *c != '\r')
+        .filter(|c| *c != '\n' && *c != '\r') // windows tax
         .map(|c| match c {
             'r' => Barcode::R,
             'o' => Barcode::O,
