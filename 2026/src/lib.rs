@@ -21,11 +21,12 @@ pub fn read_env_path() -> String {
 pub fn read_file(problem: u32, choice: Which, part: Option<Part>) -> String {
     let part_str = match part {
         // since real input never changes always call it "1"
+        // Real input does change for day 6 this year! 
         // since test input sometimes changes let this value help here.
         Some(val) => match val {
             Part::One => "1",
             Part::Two => match choice {
-                Which::Real => "1",
+                Which::Real => if problem == 6 {"2"} else {"1"},
                 Which::Test => "2",
             },
         },
